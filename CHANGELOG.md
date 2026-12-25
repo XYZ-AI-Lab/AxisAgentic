@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Boxed exact-match scoring keeps the minus sign of a number, so `40` no longer
+  counts as correct for `-40` (#5).
+
 ## [0.1.0] - 2026-07-23
 
 ### Added

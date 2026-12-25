@@ -14,6 +14,8 @@ _DASH_CHARS_RE = re.compile(r"[\u2010\u2011\u2012\u2013\u2014\u2212\ufe58\ufe63\
 _ARTICLE_RE = re.compile(r"\b(a|an|the)\b")
 _PUNCT_RE = re.compile(r"[\"'`.,:;!?/\\\[\]{}()]+")
 _WHITESPACE_RE = re.compile(r"\s+")
+# A minus sign before a number, as opposed to the hyphen in "well-known", "2019-2020" or "2019 - 2020".
+_MINUS_SIGN_RE = re.compile(r"(?:^\s*-\s*|(?<![^\s(\[{,;:=])(?<!\d\s)-)(?=\$?\.?\d)")
 
 
 def normalize_boxed_answer(answer: str) -> str:
@@ -33,6 +35,7 @@ def normalize_boxed_answer(answer: str) -> str:
     )
     normalized = _DASH_CHARS_RE.sub("-", normalized)
     normalized = re.sub(r"\\([&%#_$])", r"\1", normalized)
+    normalized = _MINUS_SIGN_RE.sub("minus ", normalized)
     normalized = re.sub(r"\bvs\.?\b|\bversus\b", " v ", normalized, flags=re.IGNORECASE)
     normalized = normalized.replace("&", " and ")
     normalized = normalized.lower()
